@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * { margin: 0; padding: 0; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            text-align: center; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff; 
+            padding: 50px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+        }
+        h1 { 
+            font-size: 2.5em; 
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+        p { 
+            font-size: 1.2em; 
+            margin: 15px 0;
+            animation: fadeIn 1.5s ease-in;
+        }
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button { 
+            background-color: #ff69b4; 
+            color: white; 
+            border: none; 
+            padding: 12px 30px; 
+            font-size: 1.1em; 
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        button:hover { 
+            background-color: #ff1493; 
+            transform: scale(1.1);
+        }
+        .no-btn:hover {
+            position: absolute;
+            background-color: #999;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes hearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .heart {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            animation: hearts 3s infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 Happy Valentine's Day! 💕</h1>
+        <p>You make every day special, and I want to spend the rest of my life with you.</p>
+        <p>Will you be my Valentine?</p>
+        <div class="button-container">
+            <button onclick="yesClick()">Yes! 💚</button>
+            <button class="no-btn" onclick="noClick()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function yesClick() {
+            alert('💕 You make me the happiest person alive! I love you! 💕');
+            createHearts();
+        }
+
+        function noClick() {
+            // Make the No button run away
+            const btn = event.target;
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            btn.style.position = 'relative';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💕';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
